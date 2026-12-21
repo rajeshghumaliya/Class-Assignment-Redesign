@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="Educational support illustration">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#e6f4f1" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="432" height="292" rx="20" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <rect x="52" y="54" width="376" height="232" rx="14" fill="url(#cardGrad)"/>
+  <rect x="80" y="84" width="140" height="16" rx="8" fill="#14365d"/>
+  <rect x="80" y="114" width="290" height="10" rx="5" fill="#94a3b8"/>
+  <rect x="80" y="134" width="240" height="10" rx="5" fill="#cbd5e1"/>
+  <rect x="80" y="168" width="96" height="84" rx="10" fill="#14365d" opacity="0.1"/>
+  <rect x="192" y="168" width="96" height="84" rx="10" fill="#0d9488" opacity="0.16"/>
+  <rect x="304" y="168" width="96" height="84" rx="10" fill="#14365d" opacity="0.1"/>
+  <circle cx="128" cy="198" r="14" fill="#14365d"/>
+  <circle cx="240" cy="198" r="14" fill="#0d9488"/>
+  <circle cx="352" cy="198" r="14" fill="#14365d"/>
+  <rect x="98" y="226" width="60" height="8" rx="4" fill="#475569"/>
+  <rect x="210" y="226" width="60" height="8" rx="4" fill="#0f766e"/>
+  <rect x="322" y="226" width="60" height="8" rx="4" fill="#475569"/>
+</svg>

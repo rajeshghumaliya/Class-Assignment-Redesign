@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Class Assignment Help | Structured Educational Support{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <span class="hero-eyebrow mb-3">Academic Guidance &amp; Study Support</span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Class Assignment Help for Confident, Independent Learning
+                </h1>
+                <p class="lead mb-4 text-white-50">
+                    Get clear explanations, structured assignment planning, and subject-specific study
+                    guidance designed to help students understand complex coursework and meet deadlines
+                    with confidence.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'orders:index' %}" class="btn btn-accent btn-lg px-4 fw-semibold">
+                        Request Assignment Support
+                    </a>
+                    <a href="{% url 'enquiries:index' %}" class="btn btn-outline-light btn-lg px-4">
+                        Contact Our Team
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img
+                    src="{% static 'images/hero-illustration.svg' %}"
+                    alt="Structured academic support illustration"
+                    class="img-fluid"
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="section-heading h3 mb-3">Educational Support Built Around Clarity</h2>
+                <p class="mb-0">
+                    Whether you are organizing a research outline, working through technical problem sets,
+                    or refining academic writing structure, our platform connects learners with reliable
+                    educational guidance from start to submission.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services-section py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="section-heading h3 mb-2">Core Support Services</h2>
+            <p class="text-muted mb-0">Foundational academic support areas available across disciplines.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card h-100 bg-white p-4">
+                    <div class="service-icon mb-3">01</div>
+                    <h3 class="h5 section-heading">Coursework Guidance</h3>
+                    <p class="mb-0">
+                        Step-by-step breakdowns of assignment prompts, rubric expectations, and core subject
+                        concepts so you can approach tasks methodically.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 bg-white p-4">
+                    <div class="service-icon mb-3">02</div>
+                    <h3 class="h5 section-heading">Research &amp; Structuring</h3>
+                    <p class="mb-0">
+                        Practical assistance with literature organization, thesis framing, citation
+                        formatting, and logical argument flow.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card h-100 bg-white p-4">
+                    <div class="service-icon mb-3">03</div>
+                    <h3 class="h5 section-heading">Technical Review</h3>
+                    <p class="mb-0">
+                        Constructive feedback on STEM exercises, programming labs, and analytical reports to
+                        strengthen accuracy and presentation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="cta-banner p-4 p-md-5">
+            <div class="row align-items-center gy-3">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-bold mb-2">Ready to Organize Your Next Assignment?</h2>
+                    <p class="mb-0 text-white-50">
+                        Reach out with your coursework questions or check how our upcoming order and student
+                        portal will support your study goals.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'enquiries:index' %}" class="btn btn-accent btn-lg px-4 fw-semibold">
+                        Send an Enquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
