@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -38,20 +40,42 @@ _load_env_file(BASE_DIR / '.env')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-local-dev-only-change-before-production',
-)
-
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
+DJANGO_ENV = os.environ.get('DJANGO_ENV', 'development').strip().lower()
+IS_PRODUCTION = DJANGO_ENV in ('production', 'prod')
 
+if IS_PRODUCTION:
+    DEBUG = False
+else:
+    DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
+
+# SECURITY WARNING: keep the secret key used in production secret!
+_DEV_FALLBACK_SECRET_KEY = 'django-insecure-local-dev-only-change-before-production'
+_RAW_SECRET_KEY = os.environ.get('SECRET_KEY', '').strip()
+
+if not DEBUG:
+    if (
+        not _RAW_SECRET_KEY
+        or _RAW_SECRET_KEY.startswith('django-insecure-')
+        or _RAW_SECRET_KEY == 'replace-with-a-secure-random-secret-key'
+    ):
+        raise ImproperlyConfigured(
+            'A valid, non-insecure SECRET_KEY environment variable is required when DEBUG=False.'
+        )
+    SECRET_KEY = _RAW_SECRET_KEY
+else:
+    SECRET_KEY = _RAW_SECRET_KEY or _DEV_FALLBACK_SECRET_KEY
+
+_DEFAULT_ALLOWED_HOSTS = '' if not DEBUG else '127.0.0.1,localhost'
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.environ.get('ALLOWED_HOSTS', _DEFAULT_ALLOWED_HOSTS).split(',')
     if host.strip()
 ]
+if not DEBUG and not ALLOWED_HOSTS:
+    raise ImproperlyConfigured(
+        'ALLOWED_HOSTS must be configured when DEBUG=False.'
+    )
 
 
 # Application definition
@@ -179,7 +203,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
+        'rest_framework.permissions.IsAuthenticated',
     ],
 }
 
