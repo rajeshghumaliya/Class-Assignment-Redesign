@@ -1,21 +1,58 @@
-<footer class="site-footer py-4 mt-auto border-top">
+{% load static %}
+<footer class="site-footer pt-5 pb-4 mt-auto">
     <div class="container">
-        <div class="row gy-3 align-items-center">
-            <div class="col-md-6">
-                <h6 class="fw-bold mb-1 text-white">Class Assignment Help</h6>
-                <p class="mb-0 small text-footer-muted">
-                    Dedicated educational guidance, structured study resources, and academic assignment support.
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="{% static 'images/logo.svg' %}" alt="Class Assignment Help logo" width="32" height="32">
+                    <span class="h6 mb-0 fw-bold text-white">Class Assignment Help</span>
+                </div>
+                <p class="small mb-3">
+                    An educational support platform helping students organize coursework, understand
+                    assignment expectations, and manage academic study tasks with clarity.
                 </p>
             </div>
-            <div class="col-md-6 text-md-end">
-                <ul class="list-inline mb-1 small">
-                    <li class="list-inline-item"><a class="footer-link" href="{% url 'content:home' %}">Home</a></li>
-                    <li class="list-inline-item"><a class="footer-link" href="{% url 'orders:index' %}">Orders</a></li>
-                    <li class="list-inline-item"><a class="footer-link" href="{% url 'payments:index' %}">Payments</a></li>
-                    <li class="list-inline-item"><a class="footer-link" href="{% url 'enquiries:index' %}">Enquiries</a></li>
-                    <li class="list-inline-item"><a class="footer-link" href="{% url 'dashboard:index' %}">Dashboard</a></li>
+            <div class="col-lg-2 col-md-6 col-6">
+                <h2 class="footer-heading">Explore</h2>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                    <li><a class="footer-link" href="{% url 'content:home' %}">Home</a></li>
+                    <li><a class="footer-link" href="{% url 'content:services' %}">Services</a></li>
+                    <li><a class="footer-link" href="{% url 'content:pricing' %}">Pricing</a></li>
+                    <li><a class="footer-link" href="{% url 'content:about' %}">About</a></li>
                 </ul>
-                <p class="mb-0 small text-footer-muted">&copy; {% now "Y" %} Class Assignment Help. All rights reserved.</p>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h2 class="footer-heading">Student Portal</h2>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                    <li><a class="footer-link" href="{% url 'customers:register' %}">Register</a></li>
+                    <li><a class="footer-link" href="{% url 'customers:login' %}">Login</a></li>
+                    <li><a class="footer-link" href="{% url 'orders:index' %}">Assignment Orders</a></li>
+                    <li><a class="footer-link" href="{% url 'enquiries:index' %}">Contact &amp; Enquiries</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h2 class="footer-heading">Contact Information</h2>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                    <li>
+                        Email:
+                        <a class="footer-link" href="mailto:support@classassignmenthelp.example">
+                            support@classassignmenthelp.example
+                        </a>
+                    </li>
+                    <li>Support Hours: Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM</li>
+                    <li>
+                        <a class="footer-link" href="{% url 'enquiries:index' %}">Submit an Enquiry &rarr;</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footer-divider my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+            <p class="mb-0">&copy; {% now "Y" %} Class Assignment Help. All rights reserved.</p>
+            <div class="d-flex gap-3">
+                <a class="footer-link" href="{% url 'customers:index' %}">Account</a>
+                <a class="footer-link" href="{% url 'payments:index' %}">Payments</a>
+                <a class="footer-link" href="{% url 'dashboard:index' %}">Dashboard</a>
             </div>
         </div>
     </div>

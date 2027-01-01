@@ -33,6 +33,7 @@ class ProjectConfigurationTests(TestCase):
         self.assertIsNotNone(finders.find('css/main.css'))
         self.assertIsNotNone(finders.find('js/main.js'))
         self.assertIsNotNone(finders.find('images/hero-illustration.svg'))
+        self.assertIsNotNone(finders.find('images/logo.svg'))
 
     def test_homepage_renders_successfully(self):
         url = reverse('content:home')
@@ -45,3 +46,54 @@ class ProjectConfigurationTests(TestCase):
         self.assertContains(response, 'Core Support Services')
         self.assertContains(response, 'css/main.css')
         self.assertContains(response, 'js/main.js')
+
+
+class Week2PublicLayoutAndPagesTests(TestCase):
+    """Verify Week 2 common layout includes, homepage sections, and placeholder pages."""
+
+    def test_homepage_contains_all_eight_sections_and_layout(self):
+        response = self.client.get(reverse('content:home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'includes/header.html')
+        self.assertTemplateUsed(response, 'includes/navbar.html')
+        self.assertTemplateUsed(response, 'includes/footer.html')
+
+        expected_phrases = [
+            'Explore Services',
+            'Get Started',
+            'What Class Assignment Help Offers',
+            'Our Services',
+            'Why Choose Us',
+            'How It Works',
+            'Choose Your Required Service',
+            'Submit Your Assignment Requirements',
+            'Track Your Request',
+            'Flexible Academic Support Pricing',
+            'Frequently Asked Questions',
+            'Contact Us',
+            'images/logo.svg',
+            'images/hero-illustration.svg',
+        ]
+        for phrase in expected_phrases:
+            self.assertContains(response, phrase)
+
+    def test_navigation_and_cta_urls_resolve_without_errors(self):
+        route_expectations = [
+            ('content:home', '/'),
+            ('content:services', '/services/'),
+            ('content:pricing', '/pricing/'),
+            ('content:about', '/about/'),
+            ('enquiries:index', '/enquiries/'),
+            ('customers:register', '/customers/register/'),
+            ('customers:login', '/customers/login/'),
+            ('orders:index', '/orders/'),
+        ]
+        for route_name, expected_path in route_expectations:
+            url = reverse(route_name)
+            self.assertEqual(url, expected_path)
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertTemplateUsed(response, 'base.html')
+            self.assertTemplateUsed(response, 'includes/header.html')
+            self.assertTemplateUsed(response, 'includes/navbar.html')
+            self.assertTemplateUsed(response, 'includes/footer.html')

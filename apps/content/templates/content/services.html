@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Services | Class Assignment Help{% endblock %}
+
+{% block content %}
+<section class="py-5 section-light-bg">
+    <div class="container">
+        <div class="mb-4">
+            <span class="section-eyebrow mb-2">Academic Support</span>
+            <h1 class="section-heading h2 mb-2">Our Services</h1>
+            <p class="text-muted-brand mb-0">
+                Explore the core academic support areas available to help students plan, structure,
+                and review coursework with confidence.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card feature-card h-100 p-4">
+                    <h2 class="h5 section-heading">Coursework Guidance</h2>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Step-by-step guidance for understanding assignment prompts, breaking down marking
+                        rubrics, and organizing your coursework schedule effectively.
+                    </p>
+                    <a href="{% url 'orders:index' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        Request Support
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card feature-card h-100 p-4">
+                    <h2 class="h5 section-heading">Research &amp; Outlining</h2>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Practical assistance with structuring literature reviews, organizing academic sources,
+                        and building clear, logical assignment outlines.
+                    </p>
+                    <a href="{% url 'orders:index' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        Request Support
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card feature-card h-100 p-4">
+                    <h2 class="h5 section-heading">Technical &amp; Lab Support</h2>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Guided explanations for programming exercises, analytical reports, and quantitative
+                        problem sets across STEM and computing subjects.
+                    </p>
+                    <a href="{% url 'orders:index' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        Request Support
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card feature-card h-100 p-4">
+                    <h2 class="h5 section-heading">Editing &amp; Formatting</h2>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Constructive review focused on clarity, academic tone, citation formatting, and
+                        document presentation prior to final submission.
+                    </p>
+                    <a href="{% url 'orders:index' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        Request Support
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <a href="{% url 'orders:index' %}" class="btn btn-brand-primary">Go to Orders</a>
+            <a href="{% url 'enquiries:index' %}" class="btn btn-outline-brand">Ask a Question</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

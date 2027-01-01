@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing | Class Assignment Help{% endblock %}
+
+{% block content %}
+<section class="py-5 section-light-bg">
+    <div class="container">
+        <div class="card feature-card p-4 p-md-5">
+            <span class="section-eyebrow mb-2">Pricing Overview</span>
+            <h1 class="section-heading h2 mb-3">Transparent Support Pricing</h1>
+            <p class="text-muted-brand mb-3">
+                Academic support estimates are determined based on the type of service requested,
+                subject complexity, academic level, and submission timeline.
+            </p>
+            <p class="small text-muted-brand mb-4">
+                If you would like to discuss the scope of an upcoming assignment before placing a request,
+                our team can help clarify which support option fits your coursework needs.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'enquiries:index' %}" class="btn btn-accent fw-semibold">Contact for Details</a>
+                <a href="{% url 'content:home' %}" class="btn btn-outline-brand">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

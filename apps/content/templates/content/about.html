@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | Class Assignment Help{% endblock %}
+
+{% block content %}
+<section class="py-5 section-light-bg">
+    <div class="container">
+        <div class="card feature-card p-4 p-md-5">
+            <span class="section-eyebrow mb-2">About the Platform</span>
+            <h1 class="section-heading h2 mb-3">About Class Assignment Help</h1>
+            <p class="text-muted-brand mb-3">
+                Class Assignment Help is an educational support platform focused on helping students
+                organize coursework, understand complex assignment requirements, and build stronger study habits.
+            </p>
+            <p class="small text-muted-brand mb-4">
+                Our goal is to provide clear, structured academic guidance and dependable communication
+                so learners can approach essays, research tasks, and technical coursework with confidence.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'content:services' %}" class="btn btn-brand-primary">Explore Services</a>
+                <a href="{% url 'enquiries:index' %}" class="btn btn-outline-brand">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

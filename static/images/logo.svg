@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Class Assignment Help logo">
+  <rect width="40" height="40" rx="8" fill="#4A90E2"/>
+  <path d="M10 13.5L20 9l10 4.5-10 4.5-10-4.5z" fill="#FFFFFF"/>
+  <path d="M13 17.5v6.5c0 2.2 3.1 4 7 4s7-1.8 7-4v-6.5l-7 3.1-7-3.1z" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="28.5" y="14.5" width="2" height="9" rx="1" fill="#142B52"/>
+</svg>

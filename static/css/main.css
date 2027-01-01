@@ -1,93 +1,196 @@
+/* Option A - Professional Blue Design System */
 :root {
-    --brand-primary: #14365d;
-    --brand-primary-dark: #0e2744;
-    --brand-accent: #0d9488;
-    --brand-accent-hover: #0f766e;
-    --surface-soft: #f5f8fc;
-    --text-heading: #102a43;
-    --text-body: #334e68;
+    --brand-primary: #142B52;
+    --brand-primary-hover: #0E203E;
+    --brand-secondary: #FFFFFF;
+    --brand-accent: #4A90E2;
+    --brand-accent-hover: #357ABD;
+    --brand-bg-light: #F5F7FB;
+    --brand-text: #333333;
+    --brand-text-muted: #5C6B80;
+    --brand-border: #DCE3EE;
 }
 
 body {
-    color: var(--text-body);
-    background-color: #ffffff;
+    color: var(--brand-text);
+    background-color: var(--brand-secondary);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Header & Navigation */
+.top-utility-bar {
+    background-color: #0F2242;
+    color: #DCE6F5;
+    font-size: 0.85rem;
+}
+
+.top-utility-link {
+    color: #DCE6F5;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.top-utility-link:hover,
+.top-utility-link:focus {
+    color: var(--brand-secondary);
+    text-decoration: underline;
 }
 
 .bg-primary-brand {
     background-color: var(--brand-primary);
 }
 
-.brand-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.45rem;
-    background-color: var(--brand-accent);
-    color: #ffffff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+.brand-logo {
+    width: 36px;
+    height: 36px;
+    display: block;
 }
 
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: var(--brand-secondary);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--brand-secondary);
+    background-color: rgba(74, 144, 226, 0.25);
+    font-weight: 600;
+}
+
+/* Buttons */
 .btn-accent {
     background-color: var(--brand-accent);
     border-color: var(--brand-accent);
-    color: #ffffff;
+    color: var(--brand-secondary);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .btn-accent:hover,
 .btn-accent:focus {
     background-color: var(--brand-accent-hover);
     border-color: var(--brand-accent-hover);
-    color: #ffffff;
+    color: var(--brand-secondary);
 }
 
+.btn-brand-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--brand-secondary);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-brand-primary:hover,
+.btn-brand-primary:focus {
+    background-color: var(--brand-primary-hover);
+    border-color: var(--brand-primary-hover);
+    color: var(--brand-secondary);
+}
+
+.btn-outline-brand {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    background-color: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-outline-brand:hover,
+.btn-outline-brand:focus {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--brand-secondary);
+}
+
+/* Typography & Sections */
+.section-eyebrow {
+    display: inline-block;
+    color: var(--brand-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.section-heading {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.text-muted-brand {
+    color: var(--brand-text-muted);
+}
+
+.section-light-bg {
+    background-color: var(--brand-bg-light);
+}
+
+/* Section 1: Hero Banner */
 .hero-section {
-    background: linear-gradient(135deg, #14365d 0%, #1d4e89 60%, #0d9488 100%);
-    color: #ffffff;
+    background-color: var(--brand-primary);
+    color: var(--brand-secondary);
     padding: 4.5rem 0;
 }
 
-.hero-eyebrow {
+.hero-badge {
     display: inline-block;
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(74, 144, 226, 0.2);
+    border: 1px solid rgba(74, 144, 226, 0.55);
+    color: #EBF3FC;
     border-radius: 999px;
-    padding: 0.35rem 0.9rem;
+    padding: 0.35rem 0.95rem;
     font-size: 0.825rem;
     font-weight: 600;
     letter-spacing: 0.03em;
 }
 
-.section-heading {
-    color: var(--text-heading);
-    font-weight: 700;
+.hero-subtitle {
+    color: #DCE6F5;
 }
 
-.services-section {
-    background-color: var(--surface-soft);
+.hero-visual {
+    max-width: 480px;
 }
 
-.service-card {
-    border: 1px solid #e2e8f0;
+/* Cards & Icons */
+.feature-card {
+    background-color: var(--brand-secondary);
+    border: 1px solid var(--brand-border);
     border-radius: 0.75rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.service-card:hover {
+.feature-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0.75rem 1.5rem rgba(20, 54, 93, 0.08);
+    border-color: var(--brand-accent);
+    box-shadow: 0 0.75rem 1.5rem rgba(20, 43, 82, 0.08);
 }
 
-.service-icon {
+.icon-box {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.65rem;
+    background-color: rgba(74, 144, 226, 0.12);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-badge {
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 0.6rem;
-    background-color: rgba(13, 148, 136, 0.12);
-    color: var(--brand-accent);
+    border-radius: 50%;
+    background-color: var(--brand-primary);
+    color: var(--brand-secondary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -95,26 +198,96 @@ body {
     font-size: 1rem;
 }
 
+/* Pricing & Contact CTA Banners */
+.pricing-cta-box {
+    background-color: var(--brand-secondary);
+    border: 1px solid var(--brand-border);
+    border-left: 5px solid var(--brand-accent);
+    border-radius: 0.75rem;
+}
+
 .cta-banner {
     background-color: var(--brand-primary);
-    color: #ffffff;
-    border-radius: 1rem;
+    color: var(--brand-secondary);
+    border-radius: 0.9rem;
 }
 
+/* Accordion */
+.faq-accordion .accordion-item {
+    border: 1px solid var(--brand-border);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+}
+
+.faq-accordion .accordion-button {
+    color: var(--brand-primary);
+    font-weight: 600;
+    background-color: var(--brand-secondary);
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    color: var(--brand-primary);
+    background-color: var(--brand-bg-light);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+}
+
+/* Auth / Placeholder Forms */
+.auth-card {
+    background-color: var(--brand-secondary);
+    border: 1px solid var(--brand-border);
+    border-radius: 0.85rem;
+    box-shadow: 0 0.6rem 1.5rem rgba(20, 43, 82, 0.06);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.2);
+}
+
+/* Footer */
 .site-footer {
-    background-color: var(--brand-primary-dark);
+    background-color: var(--brand-primary);
+    color: #DCE6F5;
 }
 
-.text-footer-muted {
-    color: #cbd5e1;
+.footer-heading {
+    color: var(--brand-secondary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
 }
 
 .footer-link {
-    color: #e2e8f0;
+    color: #DCE6F5;
     text-decoration: none;
+    transition: color 0.15s ease;
 }
 
-.footer-link:hover {
-    color: #ffffff;
+.footer-link:hover,
+.footer-link:focus {
+    color: var(--brand-accent);
     text-decoration: underline;
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 991.98px) {
+    .navbar-auth-actions {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
 }

@@ -1,91 +1,189 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Class Assignment Help | Structured Educational Support{% endblock %}
+{% block title %}Class Assignment Help | Structured Academic Support{% endblock %}
 
 {% block content %}
+<!-- Section 1: Hero Banner -->
 <section class="hero-section">
     <div class="container">
         <div class="row align-items-center gy-4">
             <div class="col-lg-7">
-                <span class="hero-eyebrow mb-3">Academic Guidance &amp; Study Support</span>
+                <span class="hero-badge mb-3">Academic Support &amp; Study Guidance</span>
                 <h1 class="display-5 fw-bold mb-3">
-                    Class Assignment Help for Confident, Independent Learning
+                    Structured Assignment Support for Confident Academic Progress
                 </h1>
-                <p class="lead mb-4 text-white-50">
-                    Get clear explanations, structured assignment planning, and subject-specific study
-                    guidance designed to help students understand complex coursework and meet deadlines
-                    with confidence.
+                <p class="lead hero-subtitle mb-4">
+                    Class Assignment Help supports students with clear coursework guidance, structured
+                    assignment planning, and subject-focused educational assistance tailored to your
+                    study goals.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="{% url 'orders:index' %}" class="btn btn-accent btn-lg px-4 fw-semibold">
-                        Request Assignment Support
+                    <a href="{% url 'content:services' %}" class="btn btn-accent btn-lg px-4 fw-semibold">
+                        Explore Services
                     </a>
-                    <a href="{% url 'enquiries:index' %}" class="btn btn-outline-light btn-lg px-4">
-                        Contact Our Team
+                    <a href="{% url 'customers:register' %}" class="btn btn-outline-light btn-lg px-4 fw-medium">
+                        Get Started
                     </a>
                 </div>
             </div>
             <div class="col-lg-5 text-center">
                 <img
                     src="{% static 'images/hero-illustration.svg' %}"
-                    alt="Structured academic support illustration"
-                    class="img-fluid"
+                    alt="Academic assignment support workspace illustration"
+                    class="img-fluid hero-visual w-100"
                 >
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-5">
+<!-- Section 2: Introduction -->
+<section class="py-5 bg-white">
     <div class="container">
         <div class="row justify-content-center text-center">
-            <div class="col-lg-8">
-                <h2 class="section-heading h3 mb-3">Educational Support Built Around Clarity</h2>
-                <p class="mb-0">
-                    Whether you are organizing a research outline, working through technical problem sets,
-                    or refining academic writing structure, our platform connects learners with reliable
-                    educational guidance from start to submission.
+            <div class="col-lg-9">
+                <span class="section-eyebrow mb-2">About the Platform</span>
+                <h2 class="section-heading h2 mb-3">What Class Assignment Help Offers</h2>
+                <p class="mb-3">
+                    Class Assignment Help is an educational support platform designed to help university
+                    and college students approach complex coursework with clarity and organization.
+                </p>
+                <p class="text-muted-brand mb-0">
+                    Whether you need help breaking down an assignment brief, organizing research references,
+                    reviewing technical problem-solving steps, or refining academic formatting, our structured
+                    workflow keeps every request transparent from submission to completion.
                 </p>
             </div>
         </div>
     </div>
 </section>
 
-<section class="services-section py-5">
+<!-- Section 3: Our Services -->
+<section id="services" class="section-light-bg py-5">
     <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="section-heading h3 mb-2">Core Support Services</h2>
-            <p class="text-muted mb-0">Foundational academic support areas available across disciplines.</p>
+        <div class="text-center mb-5">
+            <span class="section-eyebrow mb-2">Core Support Services</span>
+            <h2 class="section-heading h2 mb-2">Our Services</h2>
+            <p class="text-muted-brand mb-0">
+                Structured academic support areas available across coursework disciplines.
+            </p>
         </div>
         <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card service-card h-100 bg-white p-4">
-                    <div class="service-icon mb-3">01</div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
                     <h3 class="h5 section-heading">Coursework Guidance</h3>
-                    <p class="mb-0">
-                        Step-by-step breakdowns of assignment prompts, rubric expectations, and core subject
-                        concepts so you can approach tasks methodically.
+                    <p class="small text-muted-brand flex-grow-1">
+                        Clear breakdown of assignment guidelines, rubric criteria, and core subject concepts
+                        to help you plan each task effectively.
+                    </p>
+                    <a href="{% url 'content:services' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <h3 class="h5 section-heading">Research &amp; Outlining</h3>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Support with structuring literature reviews, organizing references, and building
+                        coherent academic outlines.
+                    </p>
+                    <a href="{% url 'content:services' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <h3 class="h5 section-heading">Technical &amp; Lab Support</h3>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Guided explanations for programming exercises, analytical reports, and quantitative
+                        problem sets across STEM modules.
+                    </p>
+                    <a href="{% url 'content:services' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <h3 class="h5 section-heading">Editing &amp; Formatting</h3>
+                    <p class="small text-muted-brand flex-grow-1">
+                        Constructive feedback on clarity, structure, citation styles, and presentation before
+                        you finalize your submission.
+                    </p>
+                    <a href="{% url 'content:services' %}" class="btn btn-outline-brand btn-sm mt-2 align-self-start">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Why Choose Us -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow mb-2">Platform Standards</span>
+            <h2 class="section-heading h2 mb-2">Why Choose Us</h2>
+            <p class="text-muted-brand mb-0">
+                Built around transparent academic support and reliable student communication.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <div class="icon-box mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/>
+                        </svg>
+                    </div>
+                    <h3 class="h6 section-heading">Structured Guidance</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Support focused on helping you understand assignment requirements and academic concepts step by step.
                     </p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card service-card h-100 bg-white p-4">
-                    <div class="service-icon mb-3">02</div>
-                    <h3 class="h5 section-heading">Research &amp; Structuring</h3>
-                    <p class="mb-0">
-                        Practical assistance with literature organization, thesis framing, citation
-                        formatting, and logical argument flow.
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <div class="icon-box mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+                            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+                        </svg>
+                    </div>
+                    <h3 class="h6 section-heading">Clear Deadlines</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Organized request scheduling designed to align with your coursework milestones and submission dates.
                     </p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card service-card h-100 bg-white p-4">
-                    <div class="service-icon mb-3">03</div>
-                    <h3 class="h5 section-heading">Technical Review</h3>
-                    <p class="mb-0">
-                        Constructive feedback on STEM exercises, programming labs, and analytical reports to
-                        strengthen accuracy and presentation.
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <div class="icon-box mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/>
+                        </svg>
+                    </div>
+                    <h3 class="h6 section-heading">Private &amp; Organized</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Dedicated student account and order tracking workflows keep your files and instructions in one place.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 p-4">
+                    <div class="icon-box mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="h6 section-heading">Responsive Enquiries</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Simple enquiry channels so you can ask questions about scope or services before placing a request.
                     </p>
                 </div>
             </div>
@@ -93,20 +191,158 @@
     </div>
 </section>
 
-<section class="py-5">
+<!-- Section 5: How It Works -->
+<section class="section-light-bg py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow mb-2">Simple Workflow</span>
+            <h2 class="section-heading h2 mb-2">How It Works</h2>
+            <p class="text-muted-brand mb-0">
+                Get started with educational support in three straightforward steps.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 text-center">
+                    <div class="step-badge mx-auto mb-3">1</div>
+                    <h3 class="h5 section-heading">Choose Your Required Service</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Browse available academic support categories and select the type of guidance that matches your coursework.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 text-center">
+                    <div class="step-badge mx-auto mb-3">2</div>
+                    <h3 class="h5 section-heading">Submit Your Assignment Requirements</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Share your topic details, guidelines, deadline, and supporting study files through your student order request.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 text-center">
+                    <div class="step-badge mx-auto mb-3">3</div>
+                    <h3 class="h5 section-heading">Track Your Request</h3>
+                    <p class="small text-muted-brand mb-0">
+                        Monitor progress updates, review feedback, and manage your academic support requests from one dashboard.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Pricing CTA -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="pricing-cta-box p-4 p-md-5 shadow-sm">
+            <div class="row align-items-center gy-3">
+                <div class="col-lg-8">
+                    <span class="section-eyebrow mb-2">Transparent Scope</span>
+                    <h2 class="section-heading h3 mb-2">Flexible Academic Support Pricing</h2>
+                    <p class="text-muted-brand mb-0">
+                        Support estimates are structured around assignment complexity, academic level, and
+                        requested turnaround. Review our pricing overview to understand how service tiers
+                        are organized.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'content:pricing' %}" class="btn btn-brand-primary btn-lg px-4 fw-semibold">
+                        View Pricing Overview
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: FAQs Preview -->
+<section class="section-light-bg py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-4">
+                    <span class="section-eyebrow mb-2">Common Questions</span>
+                    <h2 class="section-heading h2 mb-2">Frequently Asked Questions</h2>
+                    <p class="text-muted-brand mb-0">
+                        Quick answers about using the Class Assignment Help platform.
+                    </p>
+                </div>
+                <div class="accordion faq-accordion" id="homeFaqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                What kind of educational support does Class Assignment Help provide?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body small text-muted-brand">
+                                The platform focuses on structured assignment guidance, research outlining, technical
+                                concept walkthroughs, and formatting or editing feedback to support student learning.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                How do I submit my assignment details?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body small text-muted-brand">
+                                Create a student account using the Register link, choose the relevant service, and
+                                provide your assignment prompt, formatting guidelines, and target timeline in the order form.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                Can I ask questions before submitting an order?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body small text-muted-brand">
+                                Yes. You can reach out through the Contact page at any time to clarify whether a
+                                specific subject area or coursework format is supported.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                                How will I track the progress of my request?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body small text-muted-brand">
+                                Submitted requests will appear in your student account portal and orders section,
+                                allowing you to review status updates in one organized view.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 8: Contact CTA -->
+<section class="py-5 bg-white">
     <div class="container">
         <div class="cta-banner p-4 p-md-5">
             <div class="row align-items-center gy-3">
                 <div class="col-lg-8">
-                    <h2 class="h3 fw-bold mb-2">Ready to Organize Your Next Assignment?</h2>
-                    <p class="mb-0 text-white-50">
-                        Reach out with your coursework questions or check how our upcoming order and student
-                        portal will support your study goals.
+                    <h2 class="h3 fw-bold mb-2">Have Questions About Your Coursework Support?</h2>
+                    <p class="hero-subtitle mb-0">
+                        Get in touch with our team to discuss your assignment requirements or ask about
+                        available educational services.
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="{% url 'enquiries:index' %}" class="btn btn-accent btn-lg px-4 fw-semibold">
-                        Send an Enquiry
+                        Contact Us
                     </a>
                 </div>
             </div>

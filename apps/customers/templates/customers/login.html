@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Class Assignment Help{% endblock %}
+
+{% block content %}
+<section class="py-5 section-light-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5">
+                <div class="auth-card p-4 p-md-5">
+                    <span class="section-eyebrow mb-2">Student Portal</span>
+                    <h1 class="section-heading h3 mb-2">Customer Login</h1>
+                    <p class="small text-muted-brand mb-4">
+                        Placeholder login page. User authentication and session handling will be
+                        implemented in an upcoming development week.
+                    </p>
+
+                    <div class="alert alert-info small" role="status">
+                        Authentication is intentionally disabled during Week 2 layout development.
+                    </div>
+
+                    <form onsubmit="return false;" novalidate>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label fw-medium">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="student@example.com" disabled>
+                        </div>
+                        <div class="mb-4">
+                            <label for="loginPassword" class="form-label fw-medium">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" disabled>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-brand-primary fw-semibold" disabled>
+                                Sign In (Coming Soon)
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+                        <span>
+                            New student?
+                            <a href="{% url 'customers:register' %}" class="fw-semibold text-decoration-none">Register here</a>
+                        </span>
+                        <a href="{% url 'content:home' %}" class="text-muted-brand text-decoration-none">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
